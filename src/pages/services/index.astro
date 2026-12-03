@@ -1,0 +1,62 @@
+---
+/**
+ * Services archive (like WordPress's archive.php).
+ * Lists every service in src/content/services/ in a masonry layout.
+ * No pagination: 3 services show 3 cards, 7 services show 7 cards.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { siteConfig } from '../../site.config';
+import { getServices, serviceUrl } from '../../lib/services';
+import { breadcrumbSchema } from '../../lib/seo';
+
+const services = await getServices();
+const crumbs = [{ label: 'Home', href: '/' }];
+
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${siteConfig.name} services`,
+  itemListElement: services.map((service, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: service.data.title,
+    url: new URL(serviceUrl(service), siteConfig.url).href,
+  })),
+};
+---
+
+<BaseLayout
+  title="Services"
+  description={`Therapy and coaching services at ${siteConfig.name}: ${services.map((s) => s.data.title).join(', ')}.`}
+  bodyClass="page-services"
+  schema={[breadcrumbSchema([...crumbs, { label: 'Services', href: '/services/' }]), listSchema]}
+>
+  <PageHero
+    title="Services"
+    eyebrow="How I can help"
+    lead="Whatever you're facing, you deserve care that fits. Explore the ways we can work together, then book a free consult to talk it through."
+    crumbs={crumbs}
+  />
+
+  <section class="section services-archive">
+    <div class="container">
+      {
+        services.length > 0 ? (
+          <div class="masonry">
+            {services.map((service) => (
+              <ServiceCard service={service} />
+            ))}
+          </div>
+        ) : (
+          <p class="services-archive__empty">New services are coming soon.</p>
+        )
+      }
+    </div>
+  </section>
+
+  <CtaBand title="Not sure which service is right?" text="That's completely normal. Book a free consult and we'll figure it out together." />
+</BaseLayout>
+
