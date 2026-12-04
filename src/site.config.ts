@@ -12,7 +12,7 @@
 
 export const siteConfig = {
   /** Your live site URL, without a trailing slash. Used for canonical URLs, Open Graph and the sitemap. */
-  url: "https://therapist-astro.netlify.app",
+  url: "https://catur-landing-page-six.vercel.app",
   name: "Catur Syalifah Salsabillah",
   web3formskey: "03b29c60-5d12-4dc5-802a-271bfd6eade9",
   tagline:
@@ -30,7 +30,7 @@ export const siteConfig = {
     email: "hi.syalifahsalsab@gmail.com ",
     phone: "+6281289215640",
     linkedin: "https://www.linkedin.com/in/syalifahsalsab/",
-    psychologyToday: "https://www.psychologytoday.com/",
+    psychologyToday: "",
     address: {
       street: "123 Willow Lane, Suite 4",
       city: "Portland",
@@ -45,7 +45,7 @@ export const siteConfig = {
   social: {
     instagram: "",
     linkedin: "https://www.linkedin.com/in/syalifahsalsab/",
-    psychologyToday: "https://www.psychologytoday.com/",
+    psychologyToday: "",
   },
   nav: [
     { label: "Home", href: "/" },
