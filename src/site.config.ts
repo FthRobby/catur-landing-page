@@ -12,7 +12,7 @@
 
 export const siteConfig = {
   /** Your live site URL, without a trailing slash. Used for canonical URLs, Open Graph and the sitemap. */
-  url: "https://syalifah.vercel.app/",
+  url: "https://syalifah.vercel.app",
   name: "Catur Syalifah Salsabillah",
   web3formskey: "03b29c60-5d12-4dc5-802a-271bfd6eade9",
   tagline:
