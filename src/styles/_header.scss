@@ -7,7 +7,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgb(250 246 241 / 0.86);
+  background: rgb(245 246 247 / 0.86);
   backdrop-filter: saturate(1.4) blur(12px);
   -webkit-backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid transparent;
@@ -17,7 +17,7 @@
 
   &.is-scrolled {
     border-color: var(--color-line);
-    box-shadow: 0 6px 24px -18px rgb(47 42 37 / 0.35);
+    box-shadow: 0 6px 24px -18px rgb(33 60 81 / 0.35);
   }
 
   &__inner {

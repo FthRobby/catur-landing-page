@@ -1,33 +1,23 @@
 ---
-import { Image } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import ServiceCard from '../components/ServiceCard.astro';
-import CtaBand from '../components/CtaBand.astro';
-import PostCard from '../components/PostCard.astro';
-import { siteConfig } from '../site.config';
-import { getServices } from '../lib/services';
-import { getPosts } from '../lib/blog';
-import heroImage from '../assets/images/home-hero.jpg';
-import approachImage from '../assets/images/home-approach.jpg';
-import ctaImage from '../assets/images/home-cta.jpg';
+import { Image, getImage } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ServiceCard from "../components/ServiceCard.astro";
+import CtaBand from "../components/CtaBand.astro";
+import heroImage from "../assets/images/home-hero-me.jpg";
+import approachImage from "../assets/images/home-approach-me.jpg";
+import { getWorks } from "../lib/works";
+import lspImg from "../assets/images/certifications/lsp.png";
+import iso26000Img from "../assets/images/certifications/iso-26000.png";
+import csrProgramsImg from "../assets/images/certifications/csr-programs.png";
+import lcaImg from "../assets/images/certifications/lca-and-tools.png";
 
-const services = await getServices();
-const latestPosts = (await getPosts()).slice(0, 3);
-
-const steps = [
-  {
-    title: 'Book a free consult',
-    text: 'A relaxed 15-minute call to share what is on your mind and ask any questions about how therapy works.',
-  },
-  {
-    title: 'Meet for a first session',
-    text: 'We talk about your history and hopes, and shape a plan together. You set the pace from day one.',
-  },
-  {
-    title: 'Grow at your own pace',
-    text: 'Regular sessions, in person or online, with practical tools and a steady space to make lasting change.',
-  },
-];
+const works = await getWorks();
+const certFull = {
+  lsp: (await getImage({ src: lspImg, width: 1600 })).src,
+  iso26000: (await getImage({ src: iso26000Img, width: 1600 })).src,
+  csrPrograms: (await getImage({ src: csrProgramsImg, width: 1600 })).src,
+  lca: (await getImage({ src: lcaImg, width: 1600 })).src,
+};
 ---
 
 <BaseLayout bodyClass="page-home">
@@ -35,17 +25,28 @@ const steps = [
   <section class="home-hero">
     <div class="container home-hero__grid">
       <div class="home-hero__content">
-        <p class="eyebrow hero-in">Therapy &amp; counseling · In person and online</p>
+        <p class="eyebrow hero-in">
+          Social Worker · CSR &amp; Community Development
+        </p>
         <h1 class="home-hero__title hero-in hero-in--1">
-          A calm space to <em>breathe</em>, heal and grow.
+          A voice for communities, a partner for <em>lasting</em> impact.
         </h1>
         <p class="home-hero__lead hero-in hero-in--2">
-          Compassionate, evidence-based support for individuals, couples, families and athletes, so you can feel more
-          like yourself again.
+          Certified Social Worker with hands-on experience in stakeholder
+          engagement, social mapping, and SROI, helping CSR and ESG programs
+          create measurable value for the communities they serve.
         </p>
         <div class="home-hero__actions hero-in hero-in--3">
-          <a href={siteConfig.cta.href} class="btn btn--primary">{siteConfig.cta.label}</a>
-          <a href="/services/" class="btn btn--ghost">Explore services</a>
+          <a href="/works/" class="btn btn--ghost">
+            View experience
+          </a>
+          <a
+            href="/public/CV_CaturSyalifahSalsabillah.pdf"
+            class="btn btn--primary"
+            download="CV_CaturSyalifahSalsabillah.pdf"
+          >
+            See Resume
+          </a>
         </div>
       </div>
 
@@ -53,17 +54,13 @@ const steps = [
         <span class="home-hero__blob" aria-hidden="true"></span>
         <Image
           src={heroImage}
-          alt={`${siteConfig.therapist.name} listening to a client in a warm, sunlit therapy room.`}
+          alt={"Catur Syalifah Salsabilah"}
           widths={[480, 760, 1100]}
           sizes="(min-width: 960px) 46vw, 92vw"
           loading="eager"
           fetchpriority="high"
           class="home-hero__img"
         />
-        <p class="home-hero__badge">
-          <span class="home-hero__pulse" aria-hidden="true"></span>
-          Now accepting new clients
-        </p>
       </div>
     </div>
   </section>
@@ -74,88 +71,235 @@ const steps = [
       <div class="home-approach__media" data-reveal>
         <Image
           src={approachImage}
-          alt="A therapist taking notes while talking with a client in a bright, plant-filled office."
+          alt="Community engagement session during a field survey."
           widths={[480, 800, 1100]}
           sizes="(min-width: 960px) 45vw, 92vw"
         />
       </div>
       <div class="home-approach__content" data-reveal data-reveal-delay="1">
         <p class="eyebrow">My approach</p>
-        <h2 class="section-title">You don't have to carry it all on your own.</h2>
+        <h2 class="section-title">
+          Good programs start by listening to the community.
+        </h2>
         <p>
-          Therapy is a partnership. I bring warmth, curiosity and proven methods. You bring your story, at whatever pace
-          feels right. Together we make space for what's hard and build skills that last long after our sessions end.
+          Social work taught me that impact is built with people, not for them.
+          I combine field engagement with rigorous data analysis, from
+          interviews and FGDs to SROI and Social License Index, so CSR programs
+          reflect real needs and can show real, measurable results.
         </p>
         <ul class="check-list">
-          <li>Evidence-based: CBT, ACT, EMDR and attachment-focused care</li>
-          <li>Culturally responsive and LGBTQIA+ affirming</li>
-          <li>Flexible evening and telehealth appointments</li>
+          <li>
+            Participatory: stakeholder engagement, FGDs and social mapping
+          </li>
+          <li>
+            Data-driven: SROI, Social License Index and Logical Framework
+            Analysis
+          </li>
+          <li>Aligned with SDGs, ESG and PROPER reporting standards</li>
         </ul>
-        <a href="/about/" class="link-arrow">More about me</a>
+        <a href="/about/" class="link-arrow">
+          More about me
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- Services preview -->
+  <!-- experience preview -->
   <section class="section section--tint home-services">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="eyebrow">How I can help</p>
-        <h2 class="section-title">Support for every season of life</h2>
-        <p class="section-lead">Every person and relationship is different. Find the kind of support that fits you.</p>
+        <p class="eyebrow">Work experience</p>
+        <h2 class="section-title">Where I've made an impact</h2>
+        <p class="section-lead">
+          From government agencies to CSR consultancies, here are the programs
+          and communities I've worked with.
+        </p>
       </div>
       <div class="home-services__grid">
-        {services.slice(0, 6).map((service) => <ServiceCard service={service} variant="compact" headingLevel="h3" />)}
+        {works.slice(0, 3).map((work) => (
+          <ServiceCard work={work} variant="compact" headingLevel="h3" />
+        ))}
       </div>
       <p class="home-services__all" data-reveal>
-        <a href="/services/" class="btn btn--ghost">View all services</a>
+        <a href="/works/" class="btn btn--ghost">
+          View all works
+        </a>
       </p>
     </div>
   </section>
 
-  <!-- How it works -->
+  <!-- certifications -->
+  <!-- certifications -->
   <section class="section home-steps">
     <div class="container">
       <div class="section-head" data-reveal>
-        <p class="eyebrow">Getting started</p>
-        <h2 class="section-title">Three gentle steps</h2>
+        <p class="eyebrow">Certifications</p>
+        <h2 class="section-title">Professional Certifications</h2>
       </div>
-      <ol class="home-steps__list">
-        {
-          steps.map((step, index) => (
-            <li class="home-steps__item" data-reveal data-reveal-delay={String(index + 1)}>
-              <span class="home-steps__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </li>
-          ))
-        }
+      <ol class="home-steps__list home-steps__list--certs">
+        <li class="home-steps__item" data-reveal data-reveal-delay="1">
+          <button
+            type="button"
+            class="home-steps__zoom"
+            data-cert-full={certFull.lsp}
+            data-cert-title="Certificate of Competence in Social Work"
+            aria-label="View Certificate of Competence in Social Work larger"
+          >
+            <Image
+              src={lspImg}
+              alt="Certificate of Competence in Social Work from Lembaga Sertifikasi Pekerja Sosial."
+              widths={[400, 700]}
+              sizes="(min-width: 960px) 40vw, 92vw"
+              class="home-steps__img"
+            />
+          </button>
+          <h3>Certificate of Competence in Social Work</h3>
+          <p>Lembaga Sertifikasi Pekerja Sosial · 2025</p>
+        </li>
+
+        <li class="home-steps__item" data-reveal data-reveal-delay="2">
+          <button
+            type="button"
+            class="home-steps__zoom"
+            data-cert-full={certFull.iso26000}
+            data-cert-title="CSR ISO 26000"
+            aria-label="View CSR ISO 26000 certificate larger"
+          >
+            <Image
+              src={iso26000Img}
+              alt="Training certificate for CSR ISO 26000 from Edumedia Training and Consulting."
+              widths={[400, 700]}
+              sizes="(min-width: 960px) 40vw, 92vw"
+              class="home-steps__img"
+            />
+          </button>
+          <h3>CSR ISO 26000</h3>
+          <p>Edumedia Training and Consulting · 2026</p>
+        </li>
+
+        <li class="home-steps__item" data-reveal data-reveal-delay="3">
+          <button
+            type="button"
+            class="home-steps__zoom"
+            data-cert-full={certFull.csrPrograms}
+            data-cert-title="Social Return on Investment (SROI) for Program"
+            aria-label="View SROI for Program certificate larger"
+          >
+            <Image
+              src={csrProgramsImg}
+              alt="Training certificate for Social Return on Investment (SROI) for Program from Edumedia Training and Consulting."
+              widths={[400, 700]}
+              sizes="(min-width: 960px) 40vw, 92vw"
+              class="home-steps__img"
+            />
+          </button>
+          <h3>Social Return on Investment (SROI) for Program</h3>
+          <p>Edumedia Training and Consulting · 2026</p>
+        </li>
+
+        <li class="home-steps__item" data-reveal data-reveal-delay="4">
+          <button
+            type="button"
+            class="home-steps__zoom"
+            data-cert-full={certFull.lca}
+            data-cert-title="Life Cycle Assessment and Tools"
+            aria-label="View Life Cycle Assessment and Tools certificate larger"
+          >
+            <Image
+              src={lcaImg}
+              alt="Training certificate for Life Cycle Assessment and Tools from Edumedia Training and Consulting."
+              widths={[400, 700]}
+              sizes="(min-width: 960px) 40vw, 92vw"
+              class="home-steps__img"
+            />
+          </button>
+          <h3>Life Cycle Assessment and Tools</h3>
+          <p>Edumedia Training and Consulting · 2026</p>
+        </li>
       </ol>
     </div>
+
+    <!-- Modal: satu dialog dipakai bareng semua kartu -->
+    <dialog class="cert-modal" id="cert-modal" aria-label="Certificate preview">
+      <div class="cert-modal__inner">
+        <button
+          type="button"
+          class="cert-modal__close"
+          data-cert-close
+          aria-label="Close preview"
+        >
+          &times;
+        </button>
+        <img class="cert-modal__img" id="cert-modal-img" src="" alt="" />
+        <p class="cert-modal__caption" id="cert-modal-caption"></p>
+      </div>
+    </dialog>
   </section>
 
   <!-- Latest articles (hidden automatically when there are no posts) -->
-  {
-    latestPosts.length > 0 && (
-      <section class="section section--tint home-blog">
-        <div class="container">
-          <div class="section-head" data-reveal>
-            <p class="eyebrow">From the blog</p>
-            <h2 class="section-title">Latest articles</h2>
-            <p class="section-lead">Gentle, practical reading on relationships, parenting, anxiety and growth.</p>
-          </div>
-          <div class="home-blog__grid">
-            {latestPosts.map((post) => (
-              <PostCard post={post} variant="compact" headingLevel="h3" />
-            ))}
-          </div>
-          <p class="home-blog__all" data-reveal>
-            <a href="/blog/" class="btn btn--ghost">View all articles</a>
+  <!-- {latestPosts.length > 0 && (
+    <section class="section section--tint home-blog">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">From the blog</p>
+          <h2 class="section-title">Latest articles</h2>
+          <p class="section-lead">
+            Gentle, practical reading on relationships, parenting, anxiety and
+            growth.
           </p>
         </div>
-      </section>
-    )
-  }
+        <div class="home-blog__grid">
+          {latestPosts.map((post) => (
+            <PostCard post={post} variant="compact" headingLevel="h3" />
+          ))}
+        </div>
+        <p class="home-blog__all" data-reveal>
+          <a href="/blog/" class="btn btn--ghost">
+            View all articles
+          </a>
+        </p>
+      </div>
+    </section>
+  )} -->
 
-  <CtaBand image={ctaImage} />
+  <CtaBand
+    title="Curious about the person behind the programs?"
+    text="From coastal villages to CSR consulting projects, get to know my journey, values and the way I work with communities."
+    ctaLabel="Get to know me"
+    ctaHref="/about/"
+  />
+
+  <script>
+    const modal = document.getElementById(
+      "cert-modal",
+    ) as HTMLDialogElement | null;
+    const modalImg = document.getElementById(
+      "cert-modal-img",
+    ) as HTMLImageElement | null;
+    const modalCaption = document.getElementById("cert-modal-caption");
+
+    if (modal && modalImg && modalCaption) {
+      document
+        .querySelectorAll<HTMLButtonElement>("[data-cert-full]")
+        .forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const title = btn.dataset.certTitle ?? "";
+            modalImg.src = btn.dataset.certFull ?? "";
+            modalImg.alt = title;
+            modalCaption.textContent = title;
+            modal.showModal();
+          });
+        });
+
+      // Tombol close
+      modal
+        .querySelector("[data-cert-close]")
+        ?.addEventListener("click", () => modal.close());
+
+      // Klik area gelap (backdrop) untuk menutup
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) modal.close();
+      });
+    }
+  </script>
 </BaseLayout>

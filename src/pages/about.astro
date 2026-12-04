@@ -1,41 +1,50 @@
 ---
-import { Image } from 'astro:assets';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { siteConfig } from '../site.config';
-import { breadcrumbSchema } from '../lib/seo';
-import portrait from '../assets/images/about-portrait.jpg';
-import practice from '../assets/images/about-practice.jpg';
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { siteConfig } from "../site.config";
+import { breadcrumbSchema } from "../lib/seo";
+import portrait from "../assets/images/home-hero-me.jpg";
+import practice from "../assets/images/home-about-me.jpg";
 
 const { therapist } = siteConfig;
-const crumbs = [{ label: 'Home', href: '/' }];
+const crumbs = [{ label: "Home", href: "/" }];
 
 const values = [
-  { title: 'Warmth', text: 'A non-judgmental space where every part of you is welcome, including the parts you are unsure about.' },
-  { title: 'Evidence', text: 'Approaches backed by research, tailored to your goals rather than a one-size-fits-all script.' },
-  { title: 'Collaboration', text: 'You are the expert on your life. We decide on goals and pace together, and revisit them often.' },
+  {
+    title: "Empathy",
+    text: "Every community has its own story. I start by listening to people's needs, aspirations and concerns before proposing any solution.",
+  },
+  {
+    title: "Evidence",
+    text: "Social mapping, needs assessments and impact analysis (SROI, LFA, Social License Index) keep programs grounded in real data.",
+  },
+  {
+    title: "Collaboration",
+    text: "Lasting change comes from working with communities, government and partners, not for them. I build those relationships with care and consistency.",
+  },
 ];
 
 const credentials = [
-  'Doctor of Psychology (PsyD), Clinical Psychology',
-  'Licensed Clinical Psychologist (example license #000000)',
-  'EMDR-trained · Gottman Method Level 2',
-  'Certified Mental Performance Consultant (CMPC)',
-  '12+ years of clinical experience',
+  "B.Soc. in Social Welfare, Universitas Muhammadiyah Jakarta (GPA 3.88/4.00, cum laude)",
+  "Certified Social Worker, Lembaga Sertifikasi Pekerja Sosial (2025)",
+  "Training in CSR ISO 26000, Life Cycle Assessment and SROI",
+  "Awardee of Magang & Studi Independen Bersertifikat Batch IV 2024",
+  "Exemplary Student IV Rank, FISIP UMJ 2024",
 ];
 ---
 
 <BaseLayout
   title="About"
-  description={`Meet ${therapist.name}, ${therapist.credentials}. A warm, evidence-based approach to therapy for individuals, couples, families and athletes.`}
+  description={`Hello, I'm ${therapist.name}, a Certified Social Worker focused on CSR, community development and ESG programs.`}
   bodyClass="page-about"
-  schema={[breadcrumbSchema([...crumbs, { label: 'About', href: '/about/' }])]}
+  schema={[breadcrumbSchema([...crumbs, { label: "About", href: "/about/" }])]}
 >
   <PageHero
     title="About"
-    eyebrow={`Meet ${therapist.name}`}
-    lead="Therapy works best when you feel safe, understood and genuinely heard. That's the space I work to create with every client."
+    eyebrow={`Hello, it's me ${therapist.name}`}
+    lead="Good social programs start with listening. I help turn community needs into well-planned, measurable and sustainable action."
     crumbs={crumbs}
   />
 
@@ -44,33 +53,39 @@ const credentials = [
       <figure class="about-intro__portrait" data-reveal>
         <Image
           src={portrait}
-          alt={`${therapist.name} in a book-lined therapy office, listening during a session.`}
+          alt={`Portrait of ${therapist.name}.`}
           widths={[480, 760, 1000]}
           sizes="(min-width: 960px) 44vw, 92vw"
           loading="eager"
         />
         <figcaption>
           <strong>{therapist.name}</strong>
-          <span>{therapist.credentials}</span>
+          <span>Certified Social Worker · CSR &amp; Community Development</span>
         </figcaption>
       </figure>
 
       <div class="about-intro__content prose" data-reveal data-reveal-delay="1">
         <h2>Hello, I'm glad you're here.</h2>
         <p>
-          For more than a decade I've worked alongside people navigating anxiety, relationship strain, cultural
-          pressure, performance stress, trauma and loss. Whatever brings you here, I believe you already carry much of
-          what you need to heal. Sometimes it just takes the right space to find it.
+          I'm a Social Welfare graduate and Certified Social Worker with
+          hands-on experience in community development, stakeholder engagement,
+          partnership management and social intervention. My work has taken me
+          from social service offices and coastal villages to CSR consulting
+          projects across Indonesia.
         </p>
         <p>
-          My own story as the daughter of immigrants and a former collegiate athlete shapes how I listen. I know what
-          it's like to hold high expectations, to move between worlds, and to keep going when something inside says
-          slow down.
+          I've supported Social Return on Investment (SROI) studies,
+          environmental impact assessments and Social License Index updates, and
+          I've mapped communities, assessed needs and prepared reports that help
+          organizations make better decisions. I enjoy the moment when
+          fieldwork, data and community voices come together into a clear
+          program direction.
         </p>
         <p>
-          In our work together you can expect warmth, honesty and a fair amount of gentle humor, along with practical
-          tools grounded in research. We'll go at a pace that feels right, and I'll check in often to make sure therapy
-          is working for you.
+          I'm especially interested in CSR, community development and ESG
+          programs that create real social and economic value for the people
+          they serve. Based in Bogor, West Java, I'm open to opportunities and
+          collaborations.
         </p>
       </div>
     </div>
@@ -80,17 +95,19 @@ const credentials = [
     <div class="container">
       <div class="section-head" data-reveal>
         <p class="eyebrow">What guides my work</p>
-        <h2 class="section-title">Values you can feel in the room</h2>
+        <h2 class="section-title">Values you can see in the field</h2>
       </div>
       <ul class="about-values__list">
-        {
-          values.map((value, index) => (
-            <li class="about-values__item" data-reveal data-reveal-delay={String(index + 1)}>
-              <h3>{value.title}</h3>
-              <p>{value.text}</p>
-            </li>
-          ))
-        }
+        {values.map((value, index) => (
+          <li
+            class="about-values__item"
+            data-reveal
+            data-reveal-delay={String(index + 1)}
+          >
+            <h3>{value.title}</h3>
+            <p>{value.text}</p>
+          </li>
+        ))}
       </ul>
     </div>
   </section>
@@ -98,20 +115,23 @@ const credentials = [
   <section class="section about-practice">
     <div class="container about-practice__grid">
       <div class="about-practice__content" data-reveal>
-        <p class="eyebrow">Training &amp; credentials</p>
-        <h2 class="section-title">Experience you can trust</h2>
+        <p class="eyebrow">Education &amp; credentials</p>
+        <h2 class="section-title">Training you can trust</h2>
         <ul class="check-list">
-          {credentials.map((item) => <li>{item}</li>)}
+          {credentials.map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
         <p class="about-practice__note">
-          Sessions are available in person at our {siteConfig.contact.address.city} office and online through a secure,
-          HIPAA-compliant video platform.
+          Core strengths: stakeholder engagement, social mapping, needs
+          assessment, proposal development, partnership management, monitoring
+          &amp; evaluation and report writing.
         </p>
       </div>
       <div class="about-practice__media" data-reveal data-reveal-delay="1">
         <Image
           src={practice}
-          alt="A calm, light-filled counseling room with a grey sofa, plants and bookshelves."
+          alt="Community fieldwork and stakeholder engagement activity."
           widths={[480, 800, 1100]}
           sizes="(min-width: 960px) 45vw, 92vw"
         />
@@ -119,5 +139,5 @@ const credentials = [
     </div>
   </section>
 
-  <CtaBand title="Let's talk about what you need." />
+  <CtaBand title="Let's work on something meaningful together." />
 </BaseLayout>

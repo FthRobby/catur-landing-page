@@ -1,0 +1,124 @@
+---
+/**
+ * Single work page.
+ * One page is generated for every file in src/content/works/,
+ * at /works/<file-name>/.
+ */
+import type { GetStaticPaths } from "astro";
+import { Image, getImage } from "astro:assets";
+import { render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import { siteConfig } from "../../site.config";
+import { getWorks, workUrl, type Work } from "../../lib/works";
+import { breadcrumbSchema } from "../../lib/seo";
+
+export const getStaticPaths = (async () => {
+  const works = await getWorks();
+
+  return works.map((work) => ({
+    params: { slug: work.id },
+    props: { work },
+  }));
+}) satisfies GetStaticPaths;
+
+const { work } = Astro.props as { work: Work };
+
+const { title, excerpt, image, imageAlt, seoTitle, seoDescription } = work.data;
+
+const { Content } = await render(work);
+
+const others = (await getWorks()).filter((item) => item.id !== work.id);
+const url = workUrl(work);
+
+const crumbs = [
+  { label: "Home", href: "/" },
+  { label: "Works", href: "/works/" },
+];
+
+const ogImage = await getImage({
+  src: image,
+  width: 1200,
+  height: 630,
+  fit: "cover",
+  format: "jpg",
+});
+
+const workSchema = {
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  name: title,
+  description: seoDescription ?? excerpt,
+  url: new URL(url, siteConfig.url).href,
+  image: ogImage.src,
+  creator: { "@id": new URL("/#practice", siteConfig.url).href },
+};
+---
+
+<BaseLayout
+  title={seoTitle ?? title}
+  description={seoDescription ?? excerpt}
+  image={ogImage.src}
+  type="article"
+  bodyClass="page-service"
+  schema={[
+    breadcrumbSchema([...crumbs, { label: title, href: url }]),
+    workSchema,
+  ]}
+>
+  <PageHero
+    title={title}
+    eyebrow="Selected Work"
+    lead={excerpt}
+    crumbs={crumbs}
+  />
+
+  <section class="section service-single">
+    <div class="container service-single__grid">
+      <article class="service-single__main">
+        <figure class="service-single__media" data-reveal>
+          <Image
+            src={image}
+            alt={imageAlt}
+            widths={[600, 900, 1300]}
+            sizes="(min-width: 1000px) 760px, 92vw"
+            loading="eager"
+          />
+        </figure>
+
+        <div class="prose" data-reveal>
+          <Content />
+        </div>
+      </article>
+
+      <!-- <aside class="service-single__aside" aria-label="Project details">
+        <div class="aside-card aside-card--accent" data-reveal>
+          <h2 class="aside-card__title">Interested in a similar project?</h2>
+          <p>
+            Let's discuss your ideas and explore how we can build something
+            similar together.
+          </p>
+          <a href={siteConfig.cta.href} class="btn btn--light">
+            {siteConfig.cta.label}
+          </a>
+        </div>
+
+        {others.length > 0 && (
+          <nav class="aside-card" aria-label="Other projects" data-reveal>
+            <h2 class="aside-card__title">Other projects</h2>
+            <ul class="aside-card__links">
+              {others.map((other) => (
+                <li>
+                  <a href={workUrl(other)}>{other.data.title}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </aside> -->
+    </div>
+  </section>
+
+  <!-- <CtaBand title="Have a project in mind?" /> -->
+</BaseLayout>

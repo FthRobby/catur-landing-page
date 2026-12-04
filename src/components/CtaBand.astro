@@ -1,27 +1,104 @@
 ---
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
-import { siteConfig } from '../site.config';
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import { siteConfig } from "../site.config";
 
 export interface Props {
   title?: string;
   text?: string;
-  /** Optional background image. Without one the band uses a soft sage gradient. */
   image?: ImageMetadata;
+  ctaLabel?: string;
+  ctaHref?: string;
 }
 
 const {
-  title = 'Ready when you are.',
-  text = 'Reaching out is often the hardest step. A free, no-pressure 15-minute consult is a simple way to see if we are a good fit.',
+  title = "Let's talk about your community program.",
+  text = `Have a project or an idea in mind? Get in touch and let's explore how we can create real impact together.`,
   image,
+  ctaLabel = siteConfig.cta.label,
+  ctaHref = siteConfig.cta.href,
 } = Astro.props;
 ---
 
-<section class:list={['cta-band', { 'cta-band--image': image }]}>
-  {image && <Image src={image} alt="" class="cta-band__bg" widths={[800, 1400, 2000]} sizes="100vw" loading="lazy" />}
+<section class:list={["cta-band", { "cta-band--image": image }]}>
+  {image && (
+    <Image
+      src={image}
+      alt=""
+      class="cta-band__bg"
+      widths={[800, 1400, 2000]}
+      sizes="100vw"
+      loading="lazy"
+    />
+  )}
   <div class="container cta-band__inner" data-reveal>
     <h2 class="cta-band__title">{title}</h2>
     <p class="cta-band__text">{text}</p>
-    <a href={siteConfig.cta.href} class="btn btn--light">{siteConfig.cta.label}</a>
+    <a href={ctaHref} class="btn btn--light">
+      {ctaLabel}
+    </a>
   </div>
 </section>
+
+<style>
+  .cta-band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(3.5rem, 8vw, 6rem) 0;
+    text-align: center;
+    color: #fff;
+    background: linear-gradient(
+      135deg,
+      var(--color-primary, #1f3d54) 0%,
+      var(--color-primary-dark, #162a3c) 100%
+    );
+  }
+
+  /* Background image variant */
+  .cta-band :global(.cta-band__bg) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .cta-band--image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      135deg,
+      rgb(31 61 84 / 0.85),
+      rgb(22 42 60 / 0.9)
+    );
+  }
+
+  .cta-band__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+    max-width: 44rem;
+  }
+
+  .cta-band__title {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+
+  .cta-band__text {
+    margin: 0 0 0.75rem;
+    max-width: 36rem;
+    color: rgb(255 255 255 / 0.88);
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+</style>

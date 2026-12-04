@@ -1,6 +1,6 @@
-import { defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
-import { z } from 'astro/zod';
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 /**
  * Services collection.
@@ -10,7 +10,7 @@ import { z } from 'astro/zod';
  *   - its own detail page at /services/<file-name>/
  */
 const services = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/services" }),
   schema: ({ image }) =>
     z.object({
       /** Service name, used as the page heading and card title. */
@@ -36,13 +36,31 @@ const services = defineCollection({
     }),
 });
 
+const works = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/works" }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      excerpt: z.string(),
+      image: image(),
+      imageAlt: z.string(),
+      order: z.number().optional(),
+      seoTitle: z.string().optional(),
+      seoDescription: z.string().optional(),
+      helpsWith: z.array(z.string()).optional(),
+      format: z.string().optional(),
+      draft: z.boolean().default(false),
+      date: z.string().optional(),
+    }),
+});
+
 /**
  * Blog collection.
  * Every Markdown file in src/content/blog/ becomes a post at /blog/<file-name>/
  * and appears in the paginated blog archive (/blog/, /blog/2/, ...).
  */
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
   schema: ({ image }) =>
     z.object({
       title: z.string(),
@@ -63,4 +81,4 @@ const blog = defineCollection({
     }),
 });
 
-export const collections = { services, blog };
+export const collections = { services, blog, works };

@@ -1,0 +1,285 @@
+---
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import { siteConfig } from "../site.config";
+import { breadcrumbSchema } from "../lib/seo";
+import contactImage from "../assets/images/contact-me.jpg";
+
+const { contact, web3formskey } = siteConfig;
+const crumbs = [{ label: "Home", href: "/" }];
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Get in touch with ${siteConfig.therapist.name} for CSR programs, community development projects, impact assessments or new opportunities.`}
+  bodyClass="page-book"
+  schema={[
+    breadcrumbSchema([...crumbs, { label: "Contact", href: "/contact/" }]),
+  ]}
+>
+  <PageHero
+    title="Contact"
+    eyebrow="Let's connect"
+    lead="Have a CSR program, a community project or an opportunity in mind? Send me a message and let's explore how we can create real impact together."
+    crumbs={crumbs}
+  />
+
+  <section class="section book">
+    <div class="container book__grid">
+      <div class="book__intro" data-reveal>
+        <Image
+          src={contactImage}
+          alt="Community engagement and stakeholder discussion in the field."
+          widths={[480, 760, 1000]}
+          sizes="(min-width: 960px) 40vw, 92vw"
+          class="book__img"
+        />
+        <h2 class="book__subtitle">What happens next?</h2>
+        <ol class="book__steps">
+          <li>Send a short message about your program, project or idea.</li>
+          <li>I'll reply within two business days.</li>
+          <li>We'll discuss your needs and see how I can support your work.</li>
+        </ol>
+
+        <ul class="book__contact-list">
+          {contact.email && (
+            <li>
+              Email: <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            </li>
+          )}
+          {contact.phone && (
+            <li>
+              WhatsApp / phone:{" "}
+              <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}>
+                {contact.phone}
+              </a>
+            </li>
+          )}
+          {contact.linkedin && (
+            <li>
+              LinkedIn:{" "}
+              <a href={contact.linkedin} target="_blank" rel="noopener">
+                {contact.linkedin.replace(/^https?:\/\/(www\.)?/, "")}
+              </a>
+            </li>
+          )}
+          <li>Based in Bogor, West Java, Indonesia</li>
+        </ul>
+      </div>
+
+      <div class="book__form-wrap" data-reveal data-reveal-delay="1">
+        <!--
+          Netlify Forms: Netlify detects this form at deploy time thanks to the `netlify` attribute
+          (form detection must be enabled in the Netlify dashboard).
+          Submissions appear in your Netlify dashboard under Forms. The hidden "form-name" field is required.
+          `data-astro-reload` makes the browser submit the form normally instead of through the client-side router.
+        -->
+        <form
+          class="consult-form"
+          method="POST"
+          action="https://api.web3forms.com/submit"
+          data-astro-reload
+        >
+          <input type="hidden" name="access_key" value={web3formskey} />
+          <input
+            type="hidden"
+            name="subject"
+            value="New message from your portfolio website"
+          />
+          <input type="hidden" name="from_name" value="Portfolio Contact" />
+          <input
+            type="checkbox"
+            name="botcheck"
+            class="visually-hidden"
+            tabindex="-1"
+            autocomplete="off"
+          />
+
+          <div class="field">
+            <label for="cf-name">
+              Name{" "}
+              <span class="req" aria-hidden="true">
+                *
+              </span>
+            </label>
+            <input
+              id="cf-name"
+              name="name"
+              type="text"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="cf-email">
+              Email{" "}
+              <span class="req" aria-hidden="true">
+                *
+              </span>
+            </label>
+            <input
+              id="cf-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="cf-message">
+              Message{" "}
+              <span class="req" aria-hidden="true">
+                *
+              </span>
+            </label>
+            <textarea
+              id="cf-message"
+              name="message"
+              rows="5"
+              required
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn--primary consult-form__submit">
+            Send message
+          </button>
+          <p class="consult-form__note">
+            <span aria-hidden="true">*</span> Required fields
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+  <div class="toast" id="form-toast" role="status" aria-live="polite" hidden>
+    <span class="toast__text"></span>
+    <button type="button" class="toast__close" aria-label="Close notification">
+      &times;
+    </button>
+  </div>
+</BaseLayout>
+
+<script>
+  function initContactForm() {
+    const form = document.querySelector<HTMLFormElement>(".consult-form");
+    const toast = document.getElementById("form-toast");
+    if (!form || !toast || form.dataset.bound) return;
+    form.dataset.bound = "true";
+
+    const text = toast.querySelector<HTMLElement>(".toast__text")!;
+    const close = toast.querySelector<HTMLButtonElement>(".toast__close")!;
+    let timer: number | undefined;
+
+    const hide = () => {
+      toast.hidden = true;
+    };
+
+    const show = (message: string, type: "success" | "error") => {
+      window.clearTimeout(timer);
+      text.textContent = message;
+      toast.dataset.type = type;
+      toast.hidden = false;
+      timer = window.setTimeout(hide, 6000);
+    };
+
+    close.addEventListener("click", hide);
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+      const label = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "Sending...";
+
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: new FormData(form),
+        });
+        const json = await res.json();
+        if (!json.success) throw new Error(json.message);
+
+        form.reset();
+        show("Thank you! Your message has been sent.", "success");
+      } catch {
+        show(
+          "Something went wrong. Please try again or email me directly.",
+          "error",
+        );
+      } finally {
+        btn.disabled = false;
+        btn.textContent = label;
+      }
+    });
+  }
+
+  initContactForm();
+  document.addEventListener("astro:page-load", initContactForm);
+</script>
+
+<style>
+  .toast {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    max-width: min(24rem, calc(100vw - 2.5rem));
+    padding: 0.875rem 1rem;
+    border-radius: 0.75rem;
+    color: #fff;
+    background: #1f6b4a;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+    animation: toast-in 0.25s ease-out;
+  }
+
+  .toast[hidden] {
+    display: none;
+  }
+
+  .toast[data-type="error"] {
+    background: #a63232;
+  }
+
+  .toast__text {
+    flex: 1;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .toast__close {
+    border: 0;
+    padding: 0 0.25rem;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: inherit;
+    background: none;
+    cursor: pointer;
+    opacity: 0.8;
+  }
+
+  .toast__close:hover {
+    opacity: 1;
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toast {
+      animation: none;
+    }
+  }
+</style>

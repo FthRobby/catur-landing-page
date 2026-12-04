@@ -32,23 +32,26 @@ $container: 1180px;
 $ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
 :root {
-  // Warm neutrals
-  --color-bg: #faf6f1;
-  --color-surface: #f3ece3;
-  --color-sand: #e9dfd2;
-  --color-line: #e2d7c9;
-  --color-white: #fffdfa;
+  // Neutrals (cool gray)
+  --color-bg: #f5f6f7;
+  --color-surface: #eeeeee; // palette: light gray
+  --color-sand: #e1e6ea;
+  --color-line: #d3dae0;
+  --color-white: #ffffff;
 
   // Text
-  --color-text: #2f2a25;
-  --color-muted: #6a6058;
+  --color-text: #1b2a36;
+  --color-muted: #5a6a77;
 
-  // Brand: deep sage + soft clay
-  --color-primary: #55654c;
-  --color-primary-dark: #435138;
-  --color-primary-soft: #dfe5d8;
-  --color-accent: #b4704f;
-  --color-accent-dark: #8f533a;
+  // Brand: deep navy + steel blue
+  --color-primary: #213c51; // palette: navy
+  --color-primary-dark: #162a3a;
+  --color-primary-soft: #dbe5ec;
+  --color-accent: #6594b1; // palette: steel blue
+  --color-accent-dark: #4a7a98; // aman dipakai dengan teks putih
+
+  // Highlight (opsional, tambahan baru)
+  --color-pink: #ddaed3; // palette: lilac pink
 
   // Type (font families are registered in astro.config.mjs)
   --font-heading: var(--font-serif), Georgia, serif;
@@ -58,9 +61,9 @@ $ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --radius-sm: 10px;
   --radius: 18px;
   --radius-lg: 28px;
-  --shadow-sm: 0 1px 2px rgb(47 42 37 / 0.06), 0 2px 8px rgb(47 42 37 / 0.04);
-  --shadow: 0 10px 30px -12px rgb(47 42 37 / 0.18);
-  --shadow-lg: 0 24px 50px -20px rgb(47 42 37 / 0.28);
+  --shadow-sm: 0 1px 2px rgb(33 60 81 / 0.06), 0 2px 8px rgb(33 60 81 / 0.04);
+  --shadow: 0 10px 30px -12px rgb(33 60 81 / 0.18);
+  --shadow-lg: 0 24px 50px -20px rgb(33 60 81 / 0.28);
 
   // Spacing
   --gutter: clamp(1.25rem, 4vw, 2rem);
