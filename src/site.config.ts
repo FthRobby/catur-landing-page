@@ -16,15 +16,15 @@ export const siteConfig = {
   name: "Catur Syalifah Salsabillah",
   web3formskey: "03b29c60-5d12-4dc5-802a-271bfd6eade9",
   tagline:
-    "Compassionate, evidence-based therapy for individuals, couples and families.",
+    "Social Worker | Stakeholder Engagement | Social Mapping | SROI | CSR & ESG Programs",
   description:
-    "A calm, confidential space to heal and grow. Individual, couples, family and sports psychology therapy, in person and online. Book a free 15-minute consult.",
+    "Certified Social Worker with hands-on experience in stakeholder engagement, social mapping, and SROI, helping CSR and ESG programs create measurable value for the communities they serve.",
   lang: "en",
   locale: "en_US",
   ogImage: "/og-image.jpg",
   therapist: {
     name: "Catur Syalifah Salsabillah, S.Sos.",
-    credentials: "PsyD, Licensed Clinical Psychologist",
+    credentials: "",
   },
   contact: {
     email: "hi.syalifahsalsab@gmail.com ",
@@ -58,8 +58,7 @@ export const siteConfig = {
 
   blog: {
     title: "Blog",
-    description:
-      "Gentle, practical articles on relationships, parenting, anxiety, grief and personal growth.",
+    description: "",
     postsPerPage: 9,
     excerptWords: 40,
   },
