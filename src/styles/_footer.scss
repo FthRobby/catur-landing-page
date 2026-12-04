@@ -28,8 +28,8 @@
     }
 
     @include up($bp-lg) {
-      grid-template-columns: 1.5fr 1fr 0.8fr 1.1fr;
-      gap: 3rem;
+      grid-template-columns: 1fr max-content max-content;
+      gap: 3rem 5rem;
     }
   }
 
@@ -46,17 +46,28 @@
     }
   }
 
-  &__about p {
-    max-width: 22rem;
-    margin-bottom: 1.5rem;
-  }
+  &__about {
 
-  &__about .btn--light {
-    color: var(--color-primary-dark);
+    @include up($bp-sm) {
+      grid-column: 1 / -1;
+    }
 
-    &:hover {
-      color: var(--color-text);
-      text-decoration: none;
+    @include up($bp-lg) {
+      grid-column: auto;
+    }
+
+    p {
+      max-width: 22rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn--light {
+      color: var(--color-primary-dark);
+
+      &:hover {
+        color: var(--color-text);
+        text-decoration: none;
+      }
     }
   }
 

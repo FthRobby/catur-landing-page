@@ -22,6 +22,7 @@ export const siteConfig = {
   lang: "en",
   locale: "en_US",
   ogImage: "/og-image.jpg",
+  ogImageAlt: "Catur Syalifah Salsabillah, S.Sos.",
   therapist: {
     name: "Catur Syalifah Salsabillah, S.Sos.",
     credentials: "",
@@ -32,47 +33,28 @@ export const siteConfig = {
     linkedin: "https://www.linkedin.com/in/syalifahsalsab/",
     psychologyToday: "",
     address: {
-      street: "123 Willow Lane, Suite 4",
-      city: "Portland",
-      region: "OR",
-      postalCode: "97205",
-      country: "US",
+      street: "",
+      city: "",
+      region: "",
+      postalCode: "",
+      country: "",
     },
     hours: "",
   },
 
   /** Social profiles. Leave a value empty ('') to hide it. */
   social: {
-    instagram: "",
     linkedin: "https://www.linkedin.com/in/syalifahsalsab/",
-    psychologyToday: "",
   },
   nav: [
     { label: "Home", href: "/" },
     { label: "About", href: "/about/" },
     { label: "Work Experience", href: "/works/" },
-    { label: "Contact", href: "/contact-me/" },
+    { label: "Contact Me", href: "/contact-me/" },
   ],
-
   cta: { label: "Contact Me", href: "/contact-me/" },
-
-  blog: {
-    title: "Blog",
-    description: "",
-    postsPerPage: 9,
-    excerptWords: 40,
-  },
-
-  /**
-   * schema.org type used for the practice in structured data (JSON-LD).
-   * 'MedicalBusiness' suits most private practices; 'ProfessionalService'
-   * is a good choice for coaching-focused practices.
-   */
-  schemaType: "MedicalBusiness",
-
-  /** Shown in the footer. Keep or change to suit your region. */
-  crisisNote:
-    "If you are in crisis or thinking about harming yourself, call or text 988 (US) or your local emergency number right away.",
+  schemaType: "ProfessionalService",
+  crisisNote: "",
 };
 
 export type SiteConfig = typeof siteConfig;

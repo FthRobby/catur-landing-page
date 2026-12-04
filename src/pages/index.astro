@@ -10,6 +10,7 @@ import lspImg from "../assets/images/certifications/lsp.png";
 import iso26000Img from "../assets/images/certifications/iso-26000.png";
 import csrProgramsImg from "../assets/images/certifications/csr-programs.png";
 import lcaImg from "../assets/images/certifications/lca-and-tools.png";
+import Footer from "../components/Footer.astro";
 
 const works = await getWorks();
 const certFull = {
@@ -302,4 +303,6 @@ const certFull = {
       });
     }
   </script>
+
+  <Footer />
 </BaseLayout>
