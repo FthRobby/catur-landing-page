@@ -12,13 +12,13 @@
 
 export const siteConfig = {
   /** Your live site URL, without a trailing slash. Used for canonical URLs, Open Graph and the sitemap. */
-  url: "https://catur-landing-page-six.vercel.app",
+  url: "https://syalifah.vercel.app/",
   name: "Catur Syalifah Salsabillah",
   web3formskey: "03b29c60-5d12-4dc5-802a-271bfd6eade9",
   tagline:
-    "Social Worker | Stakeholder Engagement | Social Mapping | SROI | CSR & ESG Programs",
+    "Social Worker | Stakeholder Engagement | Social Mapping | PROPER | CSR & ESG Programs",
   description:
-    "Certified Social Worker with hands-on experience in stakeholder engagement, social mapping, and SROI, helping CSR and ESG programs create measurable value for the communities they serve.",
+    "Certified Social Worker with hands-on experience in stakeholder engagement, social mapping, and PROPER, helping CSR and ESG programs create measurable value for the communities they serve.",
   lang: "en",
   locale: "en_US",
   ogImage: "/og-image.jpg",

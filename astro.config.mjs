@@ -9,12 +9,6 @@ export default defineConfig({
   site: siteConfig.url,
   trailingSlash: 'always',
 
-  integrations: [
-    sitemap({
-      filter: (page) => !page.includes('/thank-you/'),
-    }),
-  ],
-
   // Fonts are downloaded at build time and self-hosted: no requests to third-party font servers.
   fonts: [
     {
