@@ -63,11 +63,54 @@
 
   &__grid {
     display: grid;
-    gap: clamp(2.5rem, 6vw, 4.5rem);
     align-items: center;
 
+    // Mobile
+    .home-hero__content {
+      display: contents;
+    }
+
+    .home-hero__content>.eyebrow {
+      order: 1;
+    }
+
+    .home-hero__title {
+      order: 2;
+    }
+
+    .home-hero__media {
+      order: 3;
+      margin-block: 2rem;
+    }
+
+    .home-hero__lead {
+      order: 4;
+    }
+
+    .home-hero__actions {
+      order: 5;
+    }
+
+    // Desktop
     @include up($bp-md) {
       grid-template-columns: 1.05fr 1fr;
+      gap: clamp(2.5rem, 6vw, 4.5rem);
+
+      .home-hero__content {
+        display: block;
+      }
+
+      .home-hero__content>.eyebrow,
+      .home-hero__title,
+      .home-hero__lead,
+      .home-hero__actions {
+        order: 0;
+      }
+
+      .home-hero__media {
+        order: 0;
+        margin-block: 0;
+      }
     }
   }
 
@@ -101,18 +144,19 @@
   &__img {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
-    object-position: 62% center;
-    border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+    object-position: 62% 25%;
+    border-radius: 108% 12% 96% 14% / 58% 96% 54% 50%;
     box-shadow: var(--shadow-lg);
+    clip-path: none;
   }
 
   // Soft organic shape that slowly "breathes" behind the photo.
   &__blob {
     position: absolute;
     inset: 8% -8% -6% 12%;
-    border-radius: 58% 42% 46% 54% / 48% 56% 44% 52%;
+    border-radius: 108% 12% 96% 14% / 58% 96% 54% 50%;
     background: linear-gradient(140deg, var(--color-primary-soft), var(--color-sand));
 
     @include motion {

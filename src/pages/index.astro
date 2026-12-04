@@ -271,15 +271,17 @@ const certFull = {
   />
 
   <script>
-    const modal = document.getElementById(
-      "cert-modal",
-    ) as HTMLDialogElement | null;
-    const modalImg = document.getElementById(
-      "cert-modal-img",
-    ) as HTMLImageElement | null;
-    const modalCaption = document.getElementById("cert-modal-caption");
+    function initCertModal() {
+      const modal = document.getElementById(
+        "cert-modal",
+      ) as HTMLDialogElement | null;
+      const modalImg = document.getElementById(
+        "cert-modal-img",
+      ) as HTMLImageElement | null;
+      const modalCaption = document.getElementById("cert-modal-caption");
 
-    if (modal && modalImg && modalCaption) {
+      if (!modal || !modalImg || !modalCaption) return;
+
       document
         .querySelectorAll<HTMLButtonElement>("[data-cert-full]")
         .forEach((btn) => {
@@ -292,16 +294,15 @@ const certFull = {
           });
         });
 
-      // Tombol close
       modal
         .querySelector("[data-cert-close]")
         ?.addEventListener("click", () => modal.close());
 
-      // Klik area gelap (backdrop) untuk menutup
       modal.addEventListener("click", (e) => {
         if (e.target === modal) modal.close();
       });
     }
+    document.addEventListener("astro:page-load", initCertModal);
   </script>
 
   <Footer />
